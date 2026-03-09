@@ -4,6 +4,14 @@ freertos\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/Free
 freertos\event_groups.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stddef.h
 freertos\event_groups.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdint.h
 freertos\event_groups.o: ../Core/Inc/FreeRTOSConfig.h
+freertos\event_groups.o: ../systemview/Sample/FreeRTOSV10/SEGGER_SYSVIEW_FreeRTOS.h
+freertos\event_groups.o: ../systemview/SEGGER/SEGGER_SYSVIEW.h
+freertos\event_groups.o: ../systemview/SEGGER/SEGGER.h
+freertos\event_groups.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
+freertos\event_groups.o: ../systemview/Config/Global.h
+freertos\event_groups.o: ../systemview/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h
+freertos\event_groups.o: ../systemview/Config/SEGGER_SYSVIEW_Conf.h
+freertos\event_groups.o: ../systemview/Config/SEGGER_RTT_Conf.h
 freertos\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 freertos\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
 freertos\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h

@@ -35,6 +35,12 @@
 "freertos\cmsis_os2.o"
 "freertos\heap_4.o"
 "freertos\port.o"
+"freertos\app_main.o"
+"freertos\segger_rtt.o"
+"freertos\segger_rtt_printf.o"
+"freertos\segger_sysview.o"
+"freertos\segger_sysview_freertos.o"
+"freertos\segger_sysview_config_freertos.o"
 --strict --scatter "freertos\freertos.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

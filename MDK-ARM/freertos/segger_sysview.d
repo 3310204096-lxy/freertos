@@ -1,0 +1,13 @@
+freertos\segger_sysview.o: ..\systemview\SEGGER\SEGGER_SYSVIEW.c
+freertos\segger_sysview.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\string.h
+freertos\segger_sysview.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdlib.h
+freertos\segger_sysview.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
+freertos\segger_sysview.o: ..\systemview\SEGGER\SEGGER_SYSVIEW_Int.h
+freertos\segger_sysview.o: ..\systemview\SEGGER\SEGGER_SYSVIEW.h
+freertos\segger_sysview.o: ..\systemview\SEGGER\SEGGER.h
+freertos\segger_sysview.o: ../systemview/Config/Global.h
+freertos\segger_sysview.o: ..\systemview\SEGGER\SEGGER_SYSVIEW_ConfDefaults.h
+freertos\segger_sysview.o: ../systemview/Config/SEGGER_SYSVIEW_Conf.h
+freertos\segger_sysview.o: ../systemview/Config/SEGGER_RTT_Conf.h
+freertos\segger_sysview.o: ..\systemview\SEGGER\SEGGER_RTT.h
+freertos\segger_sysview.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdint.h

@@ -4,6 +4,14 @@ freertos\stream_buffer.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\string.h
 freertos\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
 freertos\stream_buffer.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stddef.h
 freertos\stream_buffer.o: ../Core/Inc/FreeRTOSConfig.h
+freertos\stream_buffer.o: ../systemview/Sample/FreeRTOSV10/SEGGER_SYSVIEW_FreeRTOS.h
+freertos\stream_buffer.o: ../systemview/SEGGER/SEGGER_SYSVIEW.h
+freertos\stream_buffer.o: ../systemview/SEGGER/SEGGER.h
+freertos\stream_buffer.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
+freertos\stream_buffer.o: ../systemview/Config/Global.h
+freertos\stream_buffer.o: ../systemview/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h
+freertos\stream_buffer.o: ../systemview/Config/SEGGER_SYSVIEW_Conf.h
+freertos\stream_buffer.o: ../systemview/Config/SEGGER_RTT_Conf.h
 freertos\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 freertos\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
 freertos\stream_buffer.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
