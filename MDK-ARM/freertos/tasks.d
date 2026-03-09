@@ -5,6 +5,14 @@ freertos\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
 freertos\tasks.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stddef.h
 freertos\tasks.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdint.h
 freertos\tasks.o: ../Core/Inc/FreeRTOSConfig.h
+freertos\tasks.o: ../systemview/Sample/FreeRTOSV10/SEGGER_SYSVIEW_FreeRTOS.h
+freertos\tasks.o: ../systemview/SEGGER/SEGGER_SYSVIEW.h
+freertos\tasks.o: ../systemview/SEGGER/SEGGER.h
+freertos\tasks.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
+freertos\tasks.o: ../systemview/Config/Global.h
+freertos\tasks.o: ../systemview/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h
+freertos\tasks.o: ../systemview/Config/SEGGER_SYSVIEW_Conf.h
+freertos\tasks.o: ../systemview/Config/SEGGER_RTT_Conf.h
 freertos\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 freertos\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
 freertos\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h

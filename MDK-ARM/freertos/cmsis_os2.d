@@ -7,6 +7,14 @@ freertos\cmsis_os2.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 freertos\cmsis_os2.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
 freertos\cmsis_os2.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
 freertos\cmsis_os2.o: ../Core/Inc/FreeRTOSConfig.h
+freertos\cmsis_os2.o: ../systemview/Sample/FreeRTOSV10/SEGGER_SYSVIEW_FreeRTOS.h
+freertos\cmsis_os2.o: ../systemview/SEGGER/SEGGER_SYSVIEW.h
+freertos\cmsis_os2.o: ../systemview/SEGGER/SEGGER.h
+freertos\cmsis_os2.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
+freertos\cmsis_os2.o: ../systemview/Config/Global.h
+freertos\cmsis_os2.o: ../systemview/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h
+freertos\cmsis_os2.o: ../systemview/Config/SEGGER_SYSVIEW_Conf.h
+freertos\cmsis_os2.o: ../systemview/Config/SEGGER_RTT_Conf.h
 freertos\cmsis_os2.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 freertos\cmsis_os2.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
 freertos\cmsis_os2.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h

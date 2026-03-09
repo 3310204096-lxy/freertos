@@ -4,6 +4,14 @@ freertos\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
 freertos\heap_4.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stddef.h
 freertos\heap_4.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdint.h
 freertos\heap_4.o: ../Core/Inc/FreeRTOSConfig.h
+freertos\heap_4.o: ../systemview/Sample/FreeRTOSV10/SEGGER_SYSVIEW_FreeRTOS.h
+freertos\heap_4.o: ../systemview/SEGGER/SEGGER_SYSVIEW.h
+freertos\heap_4.o: ../systemview/SEGGER/SEGGER.h
+freertos\heap_4.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
+freertos\heap_4.o: ../systemview/Config/Global.h
+freertos\heap_4.o: ../systemview/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h
+freertos\heap_4.o: ../systemview/Config/SEGGER_SYSVIEW_Conf.h
+freertos\heap_4.o: ../systemview/Config/SEGGER_RTT_Conf.h
 freertos\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 freertos\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
 freertos\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h

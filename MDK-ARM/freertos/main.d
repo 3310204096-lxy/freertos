@@ -37,6 +37,14 @@ freertos\main.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h
 freertos\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h
 freertos\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
 freertos\main.o: ../Core/Inc/FreeRTOSConfig.h
+freertos\main.o: ../systemview/Sample/FreeRTOSV10/SEGGER_SYSVIEW_FreeRTOS.h
+freertos\main.o: ../systemview/SEGGER/SEGGER_SYSVIEW.h
+freertos\main.o: ../systemview/SEGGER/SEGGER.h
+freertos\main.o: E:\produce\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
+freertos\main.o: ../systemview/Config/Global.h
+freertos\main.o: ../systemview/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h
+freertos\main.o: ../systemview/Config/SEGGER_SYSVIEW_Conf.h
+freertos\main.o: ../systemview/Config/SEGGER_RTT_Conf.h
 freertos\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 freertos\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
 freertos\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
