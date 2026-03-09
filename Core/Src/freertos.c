@@ -58,7 +58,7 @@ const osThreadAttr_t defaultTask_attributes = {
 const osThreadAttr_t app_mainTask_attributes = {
   .name = "app_mainTask",
   .stack_size = 128 * 4,
-  .priority = (osPriority_t) osPriorityNormal1,
+  .priority = (osPriority_t) osPriorityRealtime7,
 };
 
 /* Private function prototypes -----------------------------------------------*/
@@ -99,7 +99,7 @@ void MX_FREERTOS_Init(void) {
   /* Create the thread(s) */
   /* creation of defaultTask */
   defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
-  app_mainTaskHandle=osThreadNew(printf_task,NULL,&app_mainTask_attributes);
+  app_mainTaskHandle=osThreadNew(app_main,NULL,&app_mainTask_attributes);
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
