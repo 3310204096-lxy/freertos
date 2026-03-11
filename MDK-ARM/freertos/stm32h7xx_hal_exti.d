@@ -24,6 +24,9 @@ freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal
 freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_mdma.h
 freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_exti.h
 freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h
+freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_adc.h
+freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_adc.h
+freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_adc_ex.h
 freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash.h
 freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash_ex.h
 freertos\stm32h7xx_hal_exti.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hsem.h
