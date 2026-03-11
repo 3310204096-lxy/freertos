@@ -2,6 +2,7 @@
 #include "SEGGER_RTT.h"
 #include "FreeRTOS.h"
 #include "cmsis_os.h"
+#include "semphr.h"
 #include "adc.h"
 osThreadId_t printf1TaskHandle;
 osThreadId_t printf2TaskHandle;
@@ -53,41 +54,58 @@ void printf_task(void *argument)
 		osDelay(2);
 	}
 }
-float voltage;
+
+// 定义信号量
+SemaphoreHandle_t adcSemaphore;
+HAL_StatusTypeDef status;
 void adc_collect_task(void *argument)
 {
-	// adc采样启动
-	uint32_t adc_value;
-
-	// 1. 启动转换
-	HAL_StatusTypeDef status = HAL_ADC_Start(&hadc1);
-	if (status != HAL_OK)
+	// 初始化信号量
+	adcSemaphore = xSemaphoreCreateBinary();
+	if (adcSemaphore == NULL)
 	{
-		Error_Handler();
+		SEGGER_RTT_printf(0, RTT_CTRL_TEXT_RED "Wrong: Failed to create semaphore\r\n");
+		// 删除任务
+		vTaskDelete(NULL);
 	}
-
-	// 2. 轮询等待转换完成（等待最多100ms）
-	status = HAL_ADC_PollForConversion(&hadc1, 100);
-	if (status == HAL_OK)
+	//占用信号量
+	xSemaphoreTake(adcSemaphore, 0);
+	 status = HAL_ADC_Start_IT(&hadc1);
+	if(status != HAL_OK)
 	{
-		// 3. 读取转换结果
-		adc_value = HAL_ADC_GetValue(&hadc1);
-		SEGGER_RTT_printf(0, RTT_CTRL_TEXT_CYAN "adc_value: %u\r\n", adc_value);
-
-		// 转换为电压（假设参考电压3.3V，12位分辨率）
-		voltage = adc_value * 3.3f / 4096.0f;
-		SEGGER_RTT_printf(0, RTT_CTRL_TEXT_CYAN "voltage: %u V\r\n", voltage);
+		SEGGER_RTT_printf(0, RTT_CTRL_TEXT_RED "Wrong: ADC start with interrupt failed\r\n");
+		vTaskDelete(NULL);
 	}
-	else if (status == HAL_TIMEOUT)
-	{
-		SEGGER_RTT_printf(0, RTT_CTRL_TEXT_RED "错误：ADC转换超时！\r\n");
-	}
-	else
-	{
-		SEGGER_RTT_printf(0, RTT_CTRL_TEXT_RED "错误：ADC转换失败！\r\n");
-	}
+	// 启用中断
 	while (1)
 	{
+		// 等待信号量被释放（由中断回调函数释放）
+		if (xSemaphoreTake(adcSemaphore, portMAX_DELAY) == pdTRUE)
+		{
+			// 处理ADC数据（这里简单英文打印，实际应用中可能需要更复杂的处理）
+SEGGER_RTT_printf(0, RTT_CTRL_TEXT_CYAN "ADC conversion complete, processing data...\r\n");
+			// 3. 读取转换结果
+			uint32_t adc_value = HAL_ADC_GetValue(&hadc1);
+			SEGGER_RTT_printf(0, RTT_CTRL_TEXT_CYAN "adc_value: %u\r\n", adc_value);
+			// 转换为电压（假设参考电压3.3V，12位分辨率）
+			float voltage = adc_value * 3.3f / 4096.0f;
+			SEGGER_RTT_printf(0, RTT_CTRL_TEXT_CYAN "voltage: %u mV\r\n", (uint32_t)(voltage * 1000)); // 以mV为单位显示
+
+			// 重新启动ADC转换
+			HAL_ADC_Start_IT(&hadc1);
+		}
 		osDelay(100);
+	}
+}
+// 中断回调函数
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+	if (hadc->Instance == ADC1)
+	{
+		BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+		// 释放信号量，通知任务ADC数据已准备好
+		xSemaphoreGiveFromISR(adcSemaphore, &xHigherPriorityTaskWoken);
+		// 如果释放信号量后有更高优先级的任务被唤醒，立即切换到该任务
+		portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 	}
 }
