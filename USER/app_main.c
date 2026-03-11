@@ -29,7 +29,7 @@ void app_main(void *argument)
 {
 	//	printf1TaskHandle = osThreadNew(printf_task, &task_id[0], &printf1Task_attributes);
 	//	printf2TaskHandle = osThreadNew(printf_task, &task_id[1], &printf2Task_attributes);
-//	adcCollectTaskHandle = osThreadNew(adc_collect_task, NULL, &adcCollectTask_attributes);
+	adcCollectTaskHandle = osThreadNew(adc_collect_task, NULL, &adcCollectTask_attributes);
 	vTaskDelete(NULL);
 }
 void printf_task(void *argument)
