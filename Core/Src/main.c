@@ -93,7 +93,7 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
-//  MX_ADC1_Init();
+  MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
   SEGGER_SYSVIEW_Conf();
   /* USER CODE END 2 */
