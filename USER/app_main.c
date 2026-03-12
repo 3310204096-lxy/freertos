@@ -68,10 +68,10 @@ void adc_collect_task(void *argument)
 		// 删除任务
 		vTaskDelete(NULL);
 	}
-	//占用信号量
+	// 占用信号量
 	xSemaphoreTake(adcSemaphore, 0);
-	 status = HAL_ADC_Start_IT(&hadc1);
-	if(status != HAL_OK)
+	status = HAL_ADC_Start_IT(&hadc1);
+	if (status != HAL_OK)
 	{
 		SEGGER_RTT_printf(0, RTT_CTRL_TEXT_RED "Wrong: ADC start with interrupt failed\r\n");
 		vTaskDelete(NULL);
@@ -83,7 +83,7 @@ void adc_collect_task(void *argument)
 		if (xSemaphoreTake(adcSemaphore, portMAX_DELAY) == pdTRUE)
 		{
 			// 处理ADC数据（这里简单英文打印，实际应用中可能需要更复杂的处理）
-SEGGER_RTT_printf(0, RTT_CTRL_TEXT_CYAN "ADC conversion complete, processing data...\r\n");
+			SEGGER_RTT_printf(0, RTT_CTRL_TEXT_CYAN "ADC conversion complete, processing data...\r\n");
 			// 3. 读取转换结果
 			uint32_t adc_value = HAL_ADC_GetValue(&hadc1);
 			SEGGER_RTT_printf(0, RTT_CTRL_TEXT_CYAN "adc_value: %u\r\n", adc_value);
@@ -94,7 +94,6 @@ SEGGER_RTT_printf(0, RTT_CTRL_TEXT_CYAN "ADC conversion complete, processing dat
 			// 重新启动ADC转换
 			HAL_ADC_Start_IT(&hadc1);
 		}
-		osDelay(100);
 	}
 }
 // 中断回调函数
@@ -107,5 +106,27 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 		xSemaphoreGiveFromISR(adcSemaphore, &xHigherPriorityTaskWoken);
 		// 如果释放信号量后有更高优先级的任务被唤醒，立即切换到该任务
 		portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+	}
+}
+// ADC错误回调函数实现
+void HAL_ADC_ErrorCallback(ADC_HandleTypeDef *hadc)
+{
+	// 检查错误类型
+	uint32_t error_code = HAL_ADC_GetError(hadc);
+
+	if (error_code & HAL_ADC_ERROR_OVR)
+	{
+		SEGGER_RTT_printf(0, "ADC_ovr_FALUT\r\n");
+	}
+
+	// 处理其他错误类型
+	if (error_code & HAL_ADC_ERROR_DMA)
+	{
+		SEGGER_RTT_printf(0, "ADC DMA传输错误\r\n");
+	}
+
+	if (error_code & HAL_ADC_ERROR_INTERNAL)
+	{
+		SEGGER_RTT_printf(0, "ADC内部错误\r\n");
 	}
 }
