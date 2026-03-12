@@ -57,4 +57,5 @@ freertos\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
 freertos\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
 freertos\main.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h
 freertos\main.o: ../Core/Inc/adc.h
+freertos\main.o: ../Core/Inc/dma.h
 freertos\main.o: ../Core/Inc/gpio.h

@@ -4,6 +4,7 @@
 "freertos\gpio.o"
 "freertos\freertos.o"
 "freertos\adc.o"
+"freertos\dma.o"
 "freertos\stm32h7xx_it.o"
 "freertos\stm32h7xx_hal_msp.o"
 "freertos\stm32h7xx_hal_timebase_tim.o"
