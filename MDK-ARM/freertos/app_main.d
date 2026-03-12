@@ -60,5 +60,4 @@ freertos\app_main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
 freertos\app_main.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h
 freertos\app_main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 freertos\app_main.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h
-freertos\app_main.o: ../Core/Inc/adc.h
-freertos\app_main.o: ../Core/Inc/dma.h
+freertos\app_main.o: ..\USER\app_adc.h

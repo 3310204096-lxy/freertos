@@ -40,6 +40,7 @@
 "freertos\heap_4.o"
 "freertos\port.o"
 "freertos\app_main.o"
+"freertos\app_adc.o"
 "freertos\segger_rtt.o"
 "freertos\segger_rtt_printf.o"
 "freertos\segger_sysview.o"
